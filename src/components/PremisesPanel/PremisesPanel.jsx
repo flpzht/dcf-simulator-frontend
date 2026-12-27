@@ -44,16 +44,16 @@ function PremisesPanel({
       <div className="premises-panel__body">
         <fieldset className="premises-panel__group">
           <legend className="premises-panel__legend">
-            Crescimento da receita (a.a.)
+            Crescimento da receita (% a.a.)
           </legend>
-          <div className="premises-panel__row">
+          <div className="premises-panel__row premises-panel__row--growth">
             {assumptions.growthRates.map((rate, index) => (
               <NumberField
                 key={index}
                 id={`growth-${index + 1}`}
                 label={`Ano ${index + 1}`}
                 value={fractionToPoints(rate)}
-                suffix="%"
+                compact
                 validate={validateGrowth}
                 onChange={(points) =>
                   onGrowthRateChange(index, pointsToFraction(points))

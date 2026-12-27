@@ -6,7 +6,7 @@
 }
 
 .premises-panel__header {
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-3);
 }
 
 .premises-panel__title {
@@ -23,7 +23,7 @@
 .premises-panel__body {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: var(--space-3);
 }
 
 .premises-panel__group {
@@ -38,7 +38,7 @@
 
 .premises-panel__legend {
   padding: 0;
-  margin-bottom: var(--space-2);
+  margin-bottom: var(--space-1);
   font-size: 14px;
   font-weight: 600;
 }
@@ -47,6 +47,32 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
+}
+
+.premises-panel__row--growth {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-1);
+}
+
+/* Os campos são estreitos demais para o aviso: ele ocupa a largura da linha,
+   logo abaixo dos campos, e a linha ganha o espaço dele só enquanto ele existe. */
+.premises-panel__row--growth:has(.number-field__error) {
+  padding-bottom: 18px;
+}
+
+.premises-panel__row--growth .number-field__error {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+@media (max-width: 600px) {
+  .premises-panel__row--growth {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .premises-panel__divider {
@@ -69,4 +95,18 @@
   font-size: 13px;
   line-height: 1.4;
   color: var(--color-text-muted);
+}
+
+/* Painel fixo ao lado dos resultados (ver App.css): se não couber na janela,
+   rola por dentro, para nenhum campo ficar inalcançável. */
+@media (min-width: 1040px) {
+  .premises-panel {
+    max-height: calc(100vh - 2 * var(--aside-top, 0px));
+    max-height: calc(100dvh - 2 * var(--aside-top, 0px));
+    overflow-y: auto;
+
+    /* Reserva para janelas muito baixas: barra fina, sem chamar atenção. */
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-lavender-300) transparent;
+  }
 }

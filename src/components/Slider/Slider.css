@@ -1,7 +1,7 @@
 .slider {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 2px;
 }
 
 .slider__header {
@@ -21,7 +21,7 @@
   align-items: center;
   gap: 4px;
   width: 92px;
-  padding: 3px 8px;
+  padding: 2px 8px;
   background: var(--color-surface);
   border: 1.5px solid var(--color-lavender-300);
   border-radius: var(--radius-input);
