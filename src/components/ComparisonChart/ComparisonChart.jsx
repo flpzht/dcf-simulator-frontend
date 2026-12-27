@@ -32,7 +32,7 @@ function ComparisonChart({ result, peers }) {
 
       {multiple === null ? (
         <p className="comparison-chart__summary">
-          O EBITDA do ano 1 não é positivo, então o múltiplo EV/EBITDA não se aplica.
+          O EBITDA do ano 1 ou o EV não é positivo, então o múltiplo EV/EBITDA não se aplica.
         </p>
       ) : (
         <Bars multiple={multiple} peers={peers} />

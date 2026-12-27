@@ -31,6 +31,11 @@ describe('impliedMultiple', () => {
     expect(impliedMultiple(1800, 0)).toBeNull()
     expect(impliedMultiple(1800, -50)).toBeNull()
   })
+
+  it('devolve null quando o EV é zero ou negativo', () => {
+    expect(impliedMultiple(-120, 300)).toBeNull()
+    expect(impliedMultiple(0, 300)).toBeNull()
+  })
 })
 
 describe('compareToPeers', () => {

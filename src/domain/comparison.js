@@ -24,15 +24,15 @@ export function median(values) {
 
 /**
  * Múltiplo EV/EBITDA implícito no DCF: EV ÷ EBITDA.
- * Devolve null quando o EBITDA não é positivo, caso em que o múltiplo
- * não tem interpretação.
+ * Devolve null quando o EBITDA ou o EV não é positivo, casos em que o
+ * múltiplo não tem interpretação.
  *
  * @param {number} enterpriseValue EV do DCF, em R$ milhões.
  * @param {number} ebitda EBITDA do ano de referência, em R$ milhões.
  * @returns {number|null}
  */
 export function impliedMultiple(enterpriseValue, ebitda) {
-  return ebitda > 0 ? enterpriseValue / ebitda : null
+  return ebitda > 0 && enterpriseValue > 0 ? enterpriseValue / ebitda : null
 }
 
 /**
