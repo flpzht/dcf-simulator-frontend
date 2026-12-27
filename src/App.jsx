@@ -1,4 +1,6 @@
+import comparables from '@/data/comparables.json'
 import exampleCompany from '@/data/example-company.json'
+import ComparisonChart from '@/components/ComparisonChart/ComparisonChart'
 import Header from '@/components/Header/Header'
 import PremisesPanel from '@/components/PremisesPanel/PremisesPanel'
 import ProjectionTable from '@/components/ProjectionTable/ProjectionTable'
@@ -38,6 +40,7 @@ function App() {
           {result ? (
             <div className="app__results">
               <ResultCards result={result} company={company} />
+              <ComparisonChart result={result} peers={comparables} />
               <ProjectionTable result={result} />
             </div>
           ) : (

@@ -1,0 +1,10 @@
+{
+  "illustrative": true,
+  "note": "Empresas fictícias de varejo, criadas apenas para ilustrar a comparação. Os múltiplos não representam nenhuma empresa real.",
+  "metric": "EV/EBITDA do ano 1",
+  "companies": [
+    { "name": "Comparável A", "evEbitda": 5.4 },
+    { "name": "Comparável B", "evEbitda": 6.1 },
+    { "name": "Comparável C", "evEbitda": 7.0 }
+  ]
+}
