@@ -19,5 +19,17 @@
     "taxRate": 0.34,
     "wacc": 0.13,
     "g": 0.035
+  },
+  "scenarioAdjustments": {
+    "optimistic": {
+      "growthRates": 0.02,
+      "ebitdaMargin": 0.02,
+      "wacc": -0.01
+    },
+    "pessimistic": {
+      "growthRates": -0.02,
+      "ebitdaMargin": -0.02,
+      "wacc": 0.01
+    }
   }
 }
