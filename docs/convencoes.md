@@ -142,3 +142,17 @@ Um valor fora da faixa ou um texto que não é número não entra no cálculo: o
 Cada percentual tem um **slider** para ajuste rápido, com alcance menor que o limite digitável (por exemplo, a margem EBITDA vai de -20 a 80 no slider e de -100 a 100 no campo), e um **campo** para o valor exato.
 
 **Limitação conhecida.** O texto "1.500" é lido como 1,5, porque o ponto sozinho conta como separador decimal. Para milhar, use vírgula ("1.500,0").
+
+## 12. Tabela de sensibilidade
+
+A tabela mostra como o **valor por ação** muda quando o WACC e o g variam, que são as duas premissas de maior efeito no valor terminal.
+
+- **Grade 5 × 5:** WACC nas linhas e g nas colunas.
+- **Passos:** 1 ponto percentual no WACC e 0,5 ponto no g.
+- **Centro:** a grade é centrada nas premissas atuais. A célula central é sempre o valor por ação do caso base, e o painel a destaca.
+- **Cálculo:** cada célula roda o DCF completo (mesmas funções da seção 9), mudando só o WACC e o g. As demais premissas ficam como estão.
+- **Par impossível:** quando o WACC de uma célula não é maior que o g (seção 8), a célula mostra "n/d". Qualquer outra entrada inválida não vira "n/d": o motor recusa o cálculo, como na seção 11.
+
+**Mapa de calor.** A cor de cada célula mostra onde o valor cai entre o menor e o maior da tabela. O intervalo é dividido em 5 faixas de mesma largura, da mais clara (menores valores) à mais escura (maiores). Se todos os valores forem iguais, todas as células usam a faixa do meio. Células "n/d" não entram no cálculo do menor e do maior valor.
+
+**Acessibilidade.** O texto de cada faixa tem contraste mínimo de 4,5:1 com o fundo. A célula base tem contorno duplo (escuro por fora, branco por dentro) e seus cabeçalhos ficam em negrito, então o destaque não depende só da cor.
