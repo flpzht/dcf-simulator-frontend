@@ -5,6 +5,7 @@ import Header from '@/components/Header/Header'
 import PremisesPanel from '@/components/PremisesPanel/PremisesPanel'
 import ProjectionTable from '@/components/ProjectionTable/ProjectionTable'
 import ResultCards from '@/components/ResultCards/ResultCards'
+import SensitivityTable from '@/components/SensitivityTable/SensitivityTable'
 import { useDcf } from '@/hooks/useDcf'
 import './App.css'
 
@@ -14,6 +15,7 @@ function App() {
     assumptions,
     result,
     error,
+    sensitivity,
     setAssumption,
     setGrowthRate,
     setCompanyField,
@@ -42,6 +44,7 @@ function App() {
               <ResultCards result={result} company={company} />
               <ComparisonChart result={result} peers={comparables} />
               <ProjectionTable result={result} />
+              <SensitivityTable grid={sensitivity} />
             </div>
           ) : (
             <p className="app__empty">

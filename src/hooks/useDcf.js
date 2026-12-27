@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { tryCalculateDcf } from '@/domain/dcf'
+import { buildSensitivityGrid } from '@/domain/sensitivity'
 
 /**
  * Guarda as premissas e os dados da empresa e recalcula o DCF a cada mudança.
@@ -14,6 +15,12 @@ export function useDcf(initialCompany, initialAssumptions) {
   const { result, error } = useMemo(
     () => tryCalculateDcf(company, assumptions),
     [company, assumptions],
+  )
+
+  // Só existe quando as premissas são válidas; o resto da validação já passou.
+  const sensitivity = useMemo(
+    () => (result ? buildSensitivityGrid(company, assumptions) : null),
+    [result, company, assumptions],
   )
 
   function setAssumption(field, value) {
@@ -43,6 +50,7 @@ export function useDcf(initialCompany, initialAssumptions) {
     assumptions,
     result,
     error,
+    sensitivity,
     setAssumption,
     setGrowthRate,
     setCompanyField,
