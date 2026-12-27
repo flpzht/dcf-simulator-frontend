@@ -46,3 +46,13 @@ export function parseDecimal(text) {
 
   return Number.isFinite(value) ? value : null
 }
+
+/** 0.125 → 12.5 (fração para pontos percentuais, sem ruído de ponto flutuante) */
+export function fractionToPoints(fraction) {
+  return Number((fraction * 100).toFixed(4))
+}
+
+/** 12.5 → 0.125 (pontos percentuais para fração) */
+export function pointsToFraction(points) {
+  return Number((points / 100).toFixed(8))
+}

@@ -1,0 +1,28 @@
+.slider {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.slider__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.slider__label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.slider__value {
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.slider__input {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--color-accent);
+}

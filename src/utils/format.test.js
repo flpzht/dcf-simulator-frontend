@@ -5,6 +5,8 @@ import {
   formatMillions,
   formatPercent,
   parseDecimal,
+  fractionToPoints,
+  pointsToFraction,
 } from '@/utils/format'
 
 describe('formatação', () => {
@@ -45,5 +47,21 @@ describe('parseDecimal', () => {
     expect(parseDecimal('')).toBeNull()
     expect(parseDecimal('   ')).toBeNull()
     expect(parseDecimal('abc')).toBeNull()
+  })
+})
+
+describe('conversão entre fração e pontos percentuais', () => {
+  it('converte fração em pontos sem ruído de ponto flutuante', () => {
+    expect(fractionToPoints(0.22)).toBe(22)
+    expect(fractionToPoints(0.035)).toBe(3.5)
+  })
+
+  it('converte pontos em fração', () => {
+    expect(pointsToFraction(12.5)).toBe(0.125)
+    expect(pointsToFraction(7.1)).toBe(0.071)
+  })
+
+  it('ida e volta devolve o mesmo valor', () => {
+    expect(pointsToFraction(fractionToPoints(0.1225))).toBe(0.1225)
   })
 })
