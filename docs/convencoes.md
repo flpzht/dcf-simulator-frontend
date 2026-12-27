@@ -69,6 +69,8 @@ O ano 0 também tem saldo, calculado com o mesmo percentual sobre a receita do a
 
 As funções de cálculo devem poder aceitar listas por ano nas demais premissas no futuro, sem mudar a lógica. Só a interface cresceria.
 
+A margem EBITDA e o capital de giro podem ser negativos (empresa com prejuízo operacional; supermercado, que recebe dos clientes antes de pagar os fornecedores). Ver a seção 11.
+
 ## 8. Valor terminal
 
 Método de Gordon (crescimento perpétuo):
@@ -89,4 +91,54 @@ Equity Value = EV − dívida líquida
 Valor/ação   = Equity Value / número de ações
 ```
 
-A dívida líquida é a dívida bruta menos o caixa. Se o caixa for maior que a dívida, ela fica negativa, e o Equity Value fica maior que o EV, o que é aceito. A dívida líquida e o número de ações vêm do JSON da empresa de exemplo e não são premissas do painel.
+A dívida líquida é a dívida bruta menos o caixa. Se o caixa for maior que a dívida, ela fica negativa, e o Equity Value fica maior que o EV, o que é aceito. A dívida líquida e o número de ações têm seus valores iniciais no JSON da empresa de exemplo e podem ser ajustados no painel.
+
+## 10. Comparação por múltiplo
+
+Para o analista conferir se o valor faz sentido, o simulador compara o DCF com empresas de nicho parecido pelo múltiplo EV/EBITDA.
+
+```
+múltiplo do DCF = EV / EBITDA do ano 1
+```
+
+- O múltiplo só se aplica com EBITDA e EV positivos. Caso contrário, a tela mostra que ele não se aplica.
+- A posição do DCF é **dentro** da faixa quando o múltiplo fica entre o mínimo e o máximo dos comparáveis, com os limites incluídos; senão, **abaixo** ou **acima**.
+- Também é exibida a **mediana** dos comparáveis.
+- No MVP, os comparáveis são **fictícios** (Comparável A, B e C, marcados como ilustrativos). Dados reais entram em fase posterior.
+
+## 11. Validação das entradas
+
+A validação tem duas camadas, com papéis diferentes.
+
+**Motor (`src/domain/validation.js`).** Recusa, lançando `RangeError` com mensagem em português, só o que é impossível ou não tem sentido financeiro:
+
+| Entrada | Regra |
+| --- | --- |
+| Receita do ano-base | maior que 0 |
+| Número de ações | maior que 0 |
+| Dívida líquida | qualquer número (negativa = caixa líquido) |
+| Crescimento da receita, por ano | maior que -100% (com -100% a receita zera, e abaixo disso ficaria negativa) |
+| Margem EBITDA | de -100% a 100% |
+| Capital de giro (% da receita) | de -100% a 100% |
+| Depreciação, capex e alíquota | de 0% a 100% |
+| WACC | maior que 0, e maior que o g (seção 8) |
+| g | qualquer número, desde que menor que o WACC |
+
+Todas as entradas também precisam ser números finitos.
+
+**Interface.** Barra, além disso, erros prováveis de digitação, sem mexer no motor:
+
+| Campo | Limite digitável |
+| --- | --- |
+| Crescimento da receita | de -99 a 100 (% ao ano) |
+| Margem EBITDA e capital de giro | de -100 a 100 |
+| Depreciação, capex e alíquota | de 0 a 100 |
+| WACC | de 1 a 50 |
+| g | de -10 a 10 |
+| Ações | maior que 0 e até 100.000 (em milhões; evita digitar a quantidade bruta de ações) |
+
+Um valor fora da faixa ou um texto que não é número não entra no cálculo: o campo mostra um aviso em vermelho, o resultado segue com o último valor válido e, ao sair do campo, ele volta a esse valor.
+
+Cada percentual tem um **slider** para ajuste rápido, com alcance menor que o limite digitável (por exemplo, a margem EBITDA vai de -20 a 80 no slider e de -100 a 100 no campo), e um **campo** para o valor exato.
+
+**Limitação conhecida.** O texto "1.500" é lido como 1,5, porque o ponto sozinho conta como separador decimal. Para milhar, use vírgula ("1.500,0").
