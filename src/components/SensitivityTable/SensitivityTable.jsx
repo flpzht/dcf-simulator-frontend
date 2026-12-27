@@ -8,7 +8,7 @@ const LEVELS = 5
 /**
  * Tabela de sensibilidade do valor por ação a WACC (linhas) e g (colunas),
  * com mapa de calor: quanto mais escura a célula, maior o valor.
- * O contorno laranja marca as premissas atuais.
+ * O contorno escuro marca as premissas atuais.
  *
  * @param {{ waccs: number[], gs: number[], values: (number|null)[][],
  *   baseRow: number, baseCol: number }} grid Saída de `buildSensitivityGrid`.
@@ -107,7 +107,7 @@ function SensitivityTable({ grid }) {
       </div>
 
       <p className="sensitivity-table__note">
-        O contorno laranja e os cabeçalhos em negrito marcam as premissas
+        O contorno escuro e os cabeçalhos em negrito marcam as premissas
         atuais (WACC {formatPercent(waccs[baseRow], 1)}, g{' '}
         {formatPercent(gs[baseCol], 1)}).
         {hasUnavailable &&

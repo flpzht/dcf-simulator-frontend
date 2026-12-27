@@ -21,8 +21,8 @@
 }
 
 .number-field__control:focus-within {
-  border-color: var(--color-accent);
-  outline: 2px solid var(--color-accent);
+  border-color: var(--color-indigo-700);
+  outline: 2px solid var(--color-indigo-700);
   outline-offset: 1px;
 }
 

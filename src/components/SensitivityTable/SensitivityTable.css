@@ -90,8 +90,10 @@
 
 .sensitivity-table__cell--base {
   font-weight: 700;
-  outline: 3px solid var(--color-tangerine);
+  /* Anel duplo (índigo por fora, branco por dentro): passa de 3:1 em qualquer nível do mapa. */
+  outline: 3px solid var(--color-indigo-900);
   outline-offset: 0;
+  box-shadow: inset 0 0 0 2px var(--color-white);
 }
 
 .sensitivity-table__legend {
