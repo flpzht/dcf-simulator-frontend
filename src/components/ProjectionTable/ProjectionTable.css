@@ -1,5 +1,5 @@
 .projection-table {
-  padding: var(--space-5);
+  padding: var(--card-padding);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
@@ -71,4 +71,43 @@
   margin-top: var(--space-4);
   font-size: 14px;
   color: var(--color-text-muted);
+}
+
+/* A coluna de rótulos fica fixa à esquerda quando a tabela rola de lado. */
+.projection-table__head--label,
+.projection-table__label {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  box-shadow: 1px 0 0 var(--color-border);
+}
+
+.projection-table__label {
+  background: var(--color-surface);
+}
+
+.projection-table__row--highlighted .projection-table__label {
+  background: var(--color-tangerine-100);
+}
+
+@media (max-width: 600px) {
+  .projection-table__table {
+    min-width: 480px;
+  }
+
+  .projection-table__head,
+  .projection-table__label,
+  .projection-table__cell {
+    padding: 10px 8px;
+  }
+
+  .projection-table__label {
+    max-width: 128px;
+    font-size: 13px;
+    white-space: normal;
+  }
+
+  .projection-table__cell {
+    font-size: 14px;
+  }
 }

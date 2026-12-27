@@ -4,7 +4,8 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  padding: var(--space-4) var(--space-6);
+  padding: var(--space-4)
+    max(var(--page-padding), calc((100% - 1440px) / 2 + var(--page-padding)));
   background: var(--color-indigo-900);
 }
 

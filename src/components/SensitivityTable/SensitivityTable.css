@@ -1,5 +1,5 @@
 .sensitivity-table {
-  padding: var(--space-5);
+  padding: var(--card-padding);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
@@ -118,4 +118,28 @@
   margin-top: var(--space-3);
   font-size: 13px;
   color: var(--color-text-muted);
+}
+
+/* No celular as 6 colunas cabem sem rolagem. */
+@media (max-width: 600px) {
+  .sensitivity-table__table {
+    min-width: 0;
+    border-spacing: 2px;
+  }
+
+  .sensitivity-table__corner,
+  .sensitivity-table__head {
+    padding: 6px 2px;
+    font-size: 12px;
+  }
+
+  .sensitivity-table__cell {
+    padding: 10px 2px;
+    font-size: 13px;
+    border-radius: 6px;
+  }
+
+  .sensitivity-table__legend {
+    flex-wrap: wrap;
+  }
 }

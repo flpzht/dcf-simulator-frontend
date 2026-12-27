@@ -3,12 +3,16 @@
   flex-wrap: wrap;
   align-items: flex-start;
   gap: var(--space-5);
-  padding: var(--space-6);
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: var(--page-padding);
 }
 
+/* Ao lado do conteúdo, fica em 380px (o main cresce muito mais); quando a
+   tela estreita e o painel passa para cima, ocupa a largura toda. */
 .app__aside {
-  flex: 0 1 380px;
-  min-width: 300px;
+  flex: 1 1 380px;
+  min-width: 0;
 }
 
 .app__main {
