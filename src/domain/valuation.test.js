@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import {
   terminalValue,
   presentValue,
+  discountFactor,
   calculateValuation,
 } from '@/domain/valuation'
 
@@ -33,6 +34,13 @@ describe('presentValue', () => {
   })
 })
 
+describe('discountFactor', () => {
+  it('é 1 / (1 + WACC)^t', () => {
+    expect(discountFactor(0.12, 1)).toBeCloseTo(0.892857, 6)
+    expect(discountFactor(0.12, 5)).toBeCloseTo(0.567427, 6)
+  })
+})
+
 describe('calculateValuation', () => {
   const result = calculateValuation(fcffs, inputs)
 
@@ -43,6 +51,19 @@ describe('calculateValuation', () => {
 
   it('soma o valor presente dos FCFF dos anos 1 a 5', () => {
     expect(result.presentValueOfFcffs).toBeCloseTo(543.7533, 3)
+  })
+
+  it('devolve o fator de desconto e o FCFF descontado de cada ano', () => {
+    expect(result.discountFactors).toHaveLength(5)
+    expect(result.discountedFcffs).toHaveLength(5)
+    expect(result.discountFactors[0]).toBeCloseTo(0.892857, 6)
+    expect(result.discountedFcffs[0]).toBeCloseTo(117.375, 3)
+  })
+
+  it('a soma dos FCFF descontados é o valor presente dos fluxos', () => {
+    const sum = result.discountedFcffs.reduce((total, value) => total + value, 0)
+
+    expect(sum).toBeCloseTo(result.presentValueOfFcffs, 8)
   })
 
   it('calcula EV, Equity Value e valor por ação', () => {

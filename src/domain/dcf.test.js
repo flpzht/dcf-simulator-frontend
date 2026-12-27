@@ -27,6 +27,11 @@ describe('calculateDcf', () => {
     expect(result.valuePerShare).toBeCloseTo(15.0922, 3)
   })
 
+  it('inclui fatores de desconto e FCFF descontados, um por ano', () => {
+    expect(result.discountFactors).toHaveLength(5)
+    expect(result.discountedFcffs).toHaveLength(5)
+  })
+
   it('propaga o erro quando o WACC não é maior que o g', () => {
     expect(() => calculateDcf(company, { ...assumptions, wacc: 0.04 })).toThrow(RangeError)
   })
