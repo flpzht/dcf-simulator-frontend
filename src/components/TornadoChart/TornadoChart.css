@@ -1,0 +1,185 @@
+.tornado-chart {
+  container-type: inline-size;
+  padding: var(--card-padding);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.tornado-chart__header {
+  margin-bottom: var(--space-4);
+}
+
+.tornado-chart__title {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.tornado-chart__subtitle {
+  margin-top: var(--space-1);
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.tornado-chart__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.tornado-chart__item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.tornado-chart__name {
+  flex: 0 0 250px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.tornado-chart__step {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+/* Texto só para leitor de tela: o desenho fica escondido dele. */
+.tornado-chart__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  white-space: nowrap;
+  border: 0;
+  clip-path: inset(50%);
+}
+
+.tornado-chart__plot {
+  position: relative;
+  flex: 1;
+  height: 26px;
+}
+
+.tornado-chart__axis {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--color-indigo-900);
+}
+
+.tornado-chart__bar {
+  position: absolute;
+  top: 2px;
+  height: 22px;
+  min-width: 3px;
+  border-radius: 6px;
+}
+
+.tornado-chart__bar--down {
+  background: var(--color-indigo-400);
+}
+
+/* O laranja da marca tem pouco contraste com o fundo; o contorno escuro resolve. */
+.tornado-chart__bar--up {
+  background: var(--color-accent);
+  box-shadow: inset 0 0 0 1.5px #b85400;
+}
+
+.tornado-chart__value,
+.tornado-chart__na {
+  position: absolute;
+  top: 50%;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  transform: translateY(-50%);
+}
+
+.tornado-chart__na {
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.tornado-chart__na--down {
+  right: calc(50% + 8px);
+}
+
+.tornado-chart__na--up {
+  left: calc(50% + 8px);
+}
+
+.tornado-chart__values {
+  display: none;
+}
+
+.tornado-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  padding: 0;
+  margin: var(--space-4) 0 0;
+  font-size: 14px;
+  color: var(--color-text-muted);
+  list-style: none;
+}
+
+.tornado-chart__legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.tornado-chart__swatch {
+  width: 18px;
+  height: 12px;
+  border-radius: 4px;
+}
+
+.tornado-chart__swatch--down {
+  background: var(--color-indigo-400);
+}
+
+.tornado-chart__swatch--up {
+  background: var(--color-accent);
+  box-shadow: inset 0 0 0 1.5px #b85400;
+}
+
+/* Cartão estreito (celular, ou coluna apertada): nome em cima, barra embaixo e
+   os valores numa linha própria, para nunca ficarem cortados. */
+@container (max-width: 640px) {
+  .tornado-chart__item {
+    flex-wrap: wrap;
+    gap: var(--space-1);
+  }
+
+  .tornado-chart__name,
+  .tornado-chart__plot,
+  .tornado-chart__values {
+    flex-basis: 100%;
+  }
+
+  .tornado-chart__value,
+  .tornado-chart__na {
+    display: none;
+  }
+
+  .tornado-chart__values {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+}

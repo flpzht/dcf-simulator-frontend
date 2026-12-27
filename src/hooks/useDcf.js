@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { tryCalculateDcf } from '@/domain/dcf'
 import { buildSensitivityGrid } from '@/domain/sensitivity'
+import { buildTornado } from '@/domain/tornado'
 
 /**
  * Guarda as premissas e os dados da empresa e recalcula o DCF a cada mudança.
@@ -20,6 +21,11 @@ export function useDcf(initialCompany, initialAssumptions) {
   // Só existe quando as premissas são válidas; o resto da validação já passou.
   const sensitivity = useMemo(
     () => (result ? buildSensitivityGrid(company, assumptions) : null),
+    [result, company, assumptions],
+  )
+
+  const tornado = useMemo(
+    () => (result ? buildTornado(company, assumptions) : null),
     [result, company, assumptions],
   )
 
@@ -51,6 +57,7 @@ export function useDcf(initialCompany, initialAssumptions) {
     result,
     error,
     sensitivity,
+    tornado,
     setAssumption,
     setGrowthRate,
     setCompanyField,

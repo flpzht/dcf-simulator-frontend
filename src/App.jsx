@@ -6,6 +6,7 @@ import PremisesPanel from '@/components/PremisesPanel/PremisesPanel'
 import ProjectionTable from '@/components/ProjectionTable/ProjectionTable'
 import ResultCards from '@/components/ResultCards/ResultCards'
 import SensitivityTable from '@/components/SensitivityTable/SensitivityTable'
+import TornadoChart from '@/components/TornadoChart/TornadoChart'
 import { useDcf } from '@/hooks/useDcf'
 import './App.css'
 
@@ -16,6 +17,7 @@ function App() {
     result,
     error,
     sensitivity,
+    tornado,
     setAssumption,
     setGrowthRate,
     setCompanyField,
@@ -45,6 +47,7 @@ function App() {
               <ComparisonChart result={result} peers={comparables} />
               <ProjectionTable result={result} />
               <SensitivityTable grid={sensitivity} />
+              <TornadoChart tornado={tornado} />
             </div>
           ) : (
             <p className="app__empty">
