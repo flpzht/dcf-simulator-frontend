@@ -36,6 +36,12 @@ describe('calculateDcf', () => {
     expect(() => calculateDcf(company, { ...assumptions, wacc: 0.04 })).toThrow(RangeError)
   })
 
+  it('recusa crescimento de -100% ou menos, que deixaria a receita negativa', () => {
+    const growthRates = [-1.5, 0.08, 0.06, 0.05, 0.04]
+
+    expect(() => calculateDcf(company, { ...assumptions, growthRates })).toThrow(RangeError)
+  })
+
   it('maior WACC reduz o valor por ação', () => {
     const higher = calculateDcf(company, { ...assumptions, wacc: 0.14 })
 
@@ -44,6 +50,13 @@ describe('calculateDcf', () => {
 })
 
 describe('tryCalculateDcf', () => {
+  it('devolve a mensagem de erro quando uma premissa é inválida', () => {
+    const { result, error } = tryCalculateDcf(company, { ...assumptions, taxRate: 1.5 })
+
+    expect(result).toBeNull()
+    expect(error).toMatch(/alíquota/)
+  })
+
   it('devolve o resultado e erro nulo quando as entradas são válidas', () => {
     const { result, error } = tryCalculateDcf(company, assumptions)
 

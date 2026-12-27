@@ -1,4 +1,5 @@
 import { projectFcff } from '@/domain/fcff'
+import { validateInputs } from '@/domain/validation'
 import { calculateValuation } from '@/domain/valuation'
 
 /**
@@ -18,8 +19,11 @@ import { calculateValuation } from '@/domain/valuation'
  * @param {number} assumptions.wacc Custo médio ponderado de capital.
  * @param {number} assumptions.g Crescimento na perpetuidade.
  * @returns {object} `projection` (linhas por ano) e os resultados do valuation.
+ * @throws {RangeError} Se alguma entrada for inválida (ver `validateInputs`).
  */
 export function calculateDcf(company, assumptions) {
+  validateInputs(company, assumptions)
+
   const { baseRevenue, netDebt, shares } = company
   const { wacc, g, ...operating } = assumptions
 
