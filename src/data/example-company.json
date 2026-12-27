@@ -1,0 +1,23 @@
+{
+  "name": "Empresa Exemplo S.A.",
+  "sector": "Varejo",
+  "illustrative": true,
+  "note": "Dados fictícios, criados apenas para ilustrar o simulador. Não representam nenhuma empresa real.",
+  "baseYear": 2025,
+  "unit": "R$ milhões",
+  "company": {
+    "baseRevenue": 2400,
+    "netDebt": 450,
+    "shares": 120
+  },
+  "assumptions": {
+    "growthRates": [0.12, 0.1, 0.08, 0.06, 0.05],
+    "ebitdaMargin": 0.22,
+    "depreciationPct": 0.04,
+    "capexPct": 0.05,
+    "workingCapitalPct": 0.08,
+    "taxRate": 0.34,
+    "wacc": 0.13,
+    "g": 0.035
+  }
+}
