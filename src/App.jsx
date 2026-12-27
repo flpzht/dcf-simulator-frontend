@@ -1,6 +1,7 @@
 import exampleCompany from '@/data/example-company.json'
 import Header from '@/components/Header/Header'
 import PremisesPanel from '@/components/PremisesPanel/PremisesPanel'
+import ProjectionTable from '@/components/ProjectionTable/ProjectionTable'
 import ResultCards from '@/components/ResultCards/ResultCards'
 import { useDcf } from '@/hooks/useDcf'
 import './App.css'
@@ -35,7 +36,10 @@ function App() {
         </aside>
         <main className="app__main">
           {result ? (
-            <ResultCards result={result} company={company} />
+            <div className="app__results">
+              <ResultCards result={result} company={company} />
+              <ProjectionTable result={result} />
+            </div>
           ) : (
             <p className="app__empty">
               Corrija as premissas indicadas no painel para ver o resultado.

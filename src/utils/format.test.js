@@ -7,6 +7,7 @@ import {
   parseDecimal,
   fractionToPoints,
   pointsToFraction,
+  formatAccounting,
 } from '@/utils/format'
 
 describe('formatação', () => {
@@ -63,5 +64,17 @@ describe('conversão entre fração e pontos percentuais', () => {
 
   it('ida e volta devolve o mesmo valor', () => {
     expect(pointsToFraction(fractionToPoints(0.1225))).toBe(0.1225)
+  })
+})
+
+describe('formatAccounting', () => {
+  it('mostra negativos entre parênteses', () => {
+    expect(formatAccounting(-44)).toBe('(44,0)')
+    expect(formatAccounting(-1234.56)).toBe('(1.234,6)')
+  })
+
+  it('mostra positivos e zero sem parênteses', () => {
+    expect(formatAccounting(131.46)).toBe('131,5')
+    expect(formatAccounting(0)).toBe('0,0')
   })
 })

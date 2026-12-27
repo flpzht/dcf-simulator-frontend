@@ -56,3 +56,9 @@ export function fractionToPoints(fraction) {
 export function pointsToFraction(points) {
   return Number((points / 100).toFixed(8))
 }
+
+/** 44 → "44,0"; -44 → "(44,0)" (negativos entre parênteses, como nas planilhas) */
+export function formatAccounting(value, digits = 1) {
+  const text = formatNumber(Math.abs(value), digits)
+  return value < 0 ? `(${text})` : text
+}

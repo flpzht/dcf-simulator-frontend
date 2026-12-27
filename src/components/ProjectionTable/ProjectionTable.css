@@ -1,0 +1,74 @@
+.projection-table {
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.projection-table__header {
+  margin-bottom: var(--space-4);
+}
+
+.projection-table__title {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.projection-table__subtitle {
+  margin-top: var(--space-1);
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.projection-table__scroll {
+  overflow-x: auto;
+}
+
+.projection-table__table {
+  width: 100%;
+  min-width: 560px;
+  font-size: 15px;
+  color: var(--color-text);
+  border-collapse: collapse;
+}
+
+.projection-table__head {
+  padding: var(--space-3) 14px;
+  font-size: 13px;
+  text-align: right;
+  color: var(--color-text-muted);
+  background: var(--color-lavender-50);
+}
+
+.projection-table__head--label {
+  text-align: left;
+}
+
+.projection-table__label {
+  padding: var(--space-3) 14px;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.projection-table__cell {
+  padding: var(--space-3) 14px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.projection-table__row--strong .projection-table__label,
+.projection-table__row--strong .projection-table__cell {
+  font-weight: 700;
+}
+
+.projection-table__row--highlighted {
+  background: var(--color-tangerine-100);
+}
+
+.projection-table__note {
+  margin-top: var(--space-4);
+  font-size: 14px;
+  color: var(--color-text-muted);
+}

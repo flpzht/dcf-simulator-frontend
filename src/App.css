@@ -21,3 +21,9 @@
   font-weight: 700;
   color: var(--color-text);
 }
+
+.app__results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
