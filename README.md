@@ -4,6 +4,8 @@ Simulador interativo de valuation por fluxo de caixa descontado (DCF). O usuári
 
 Projeto de portfólio que une finanças e desenvolvimento: o cálculo é escrito em funções JavaScript puras e testadas, separadas da interface, e cada convenção financeira está declarada em documento.
 
+**Demo:** https://dcf-simulator-frontend.vercel.app/
+
 > Os dados da empresa de exemplo e dos comparáveis são **fictícios**, só para ilustração.
 
 ## O que já faz
