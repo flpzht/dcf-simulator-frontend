@@ -48,6 +48,14 @@ describe('parseDecimal', () => {
     expect(parseDecimal('')).toBeNull()
     expect(parseDecimal('   ')).toBeNull()
     expect(parseDecimal('abc')).toBeNull()
+    expect(parseDecimal('12abc')).toBeNull()
+    expect(parseDecimal('-')).toBeNull()
+  })
+
+  it('recusa notações que o Number aceitaria mas ninguém quis digitar', () => {
+    expect(parseDecimal('0x10')).toBeNull()
+    expect(parseDecimal('1e3')).toBeNull()
+    expect(parseDecimal('Infinity')).toBeNull()
   })
 })
 

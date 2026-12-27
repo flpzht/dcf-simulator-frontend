@@ -1,41 +1,43 @@
-import { useState } from 'react'
-import { formatNumber, parseDecimal } from '@/utils/format'
+import { useNumberInput } from '@/hooks/useNumberInput'
 import './NumberField.css'
 
 /**
- * Campo de texto numérico. Enquanto o usuário digita, mostra o texto como
- * está (assim "10," não vira "10" no meio da digitação); só repassa o valor
- * quando o texto é um número válido. Ao sair do campo, volta ao formato padrão.
+ * Campo de texto numérico com aviso de erro (a lógica está em `useNumberInput`).
+ *
+ * @param {(value: number) => string|null} [validate] Devolve a mensagem de
+ *   erro para um valor inaceitável, ou null se está tudo certo.
  */
-function NumberField({ id, label, value, suffix, digits = 1, onChange }) {
-  const [draft, setDraft] = useState(null)
-  const shown = draft ?? formatNumber(value, digits)
-
-  function handleChange(event) {
-    const text = event.target.value
-    setDraft(text)
-
-    const parsed = parseDecimal(text)
-    if (parsed !== null) onChange(parsed)
-  }
+function NumberField({ id, label, value, suffix, digits = 1, validate, onChange }) {
+  const { inputProps, message } = useNumberInput({ value, digits, validate, onChange })
+  const errorId = `${id}-error`
 
   return (
     <div className="number-field">
       <label className="number-field__label" htmlFor={id}>
         {label}
       </label>
-      <div className="number-field__control">
+      <div
+        className={
+          message
+            ? 'number-field__control number-field__control--invalid'
+            : 'number-field__control'
+        }
+      >
         <input
           id={id}
           className="number-field__input"
           type="text"
           inputMode="decimal"
-          value={shown}
-          onChange={handleChange}
-          onBlur={() => setDraft(null)}
+          aria-describedby={message ? errorId : undefined}
+          {...inputProps}
         />
         {suffix && <span className="number-field__suffix">{suffix}</span>}
       </div>
+      {message && (
+        <p id={errorId} className="number-field__error" role="alert">
+          {message}
+        </p>
+      )}
     </div>
   )
 }

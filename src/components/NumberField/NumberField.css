@@ -44,3 +44,16 @@
   font-size: 13px;
   color: var(--color-text-muted);
 }
+
+.number-field__control--invalid,
+.number-field__control--invalid:focus-within {
+  border-color: var(--color-red);
+  outline-color: var(--color-red);
+}
+
+.number-field__error {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-red);
+}

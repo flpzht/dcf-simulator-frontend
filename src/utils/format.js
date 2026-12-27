@@ -37,7 +37,7 @@ export function formatPercent(fraction, digits = 1) {
  */
 export function parseDecimal(text) {
   const trimmed = String(text).trim()
-  if (trimmed === '') return null
+  if (!/^[+-]?[\d.,]+$/.test(trimmed)) return null
 
   const normalized = trimmed.includes(',')
     ? trimmed.replace(/\./g, '').replace(',', '.')

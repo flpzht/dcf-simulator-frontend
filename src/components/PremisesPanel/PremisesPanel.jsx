@@ -3,6 +3,23 @@ import Slider from '@/components/Slider/Slider'
 import { fractionToPoints, pointsToFraction } from '@/utils/format'
 import './PremisesPanel.css'
 
+const GROWTH_MIN = -99
+const GROWTH_MAX = 100
+const SHARES_MAX = 100000
+
+// Limites de digitação: barram valores impossíveis e erros comuns de unidade.
+function validateGrowth(points) {
+  return points < GROWTH_MIN || points > GROWTH_MAX
+    ? `Use de ${GROWTH_MIN} a ${GROWTH_MAX}.`
+    : null
+}
+
+function validateShares(value) {
+  if (value <= 0) return 'Use um valor maior que zero.'
+  if (value > SHARES_MAX) return 'Informe em milhões (máx. 100.000).'
+  return null
+}
+
 /**
  * Painel de premissas. Mostra os percentuais como o analista os lê (10,0%)
  * e devolve ao motor frações (0.10).
@@ -37,6 +54,7 @@ function PremisesPanel({
                 label={`Ano ${index + 1}`}
                 value={fractionToPoints(rate)}
                 suffix="%"
+                validate={validateGrowth}
                 onChange={(points) =>
                   onGrowthRateChange(index, pointsToFraction(points))
                 }
@@ -49,36 +67,44 @@ function PremisesPanel({
           id="ebitda-margin"
           label="Margem EBITDA"
           value={assumptions.ebitdaMargin}
-          min={10}
-          max={40}
+          min={-20}
+          max={80}
           step={0.5}
+          inputMin={-100}
+          inputMax={100}
           onChange={(value) => onAssumptionChange('ebitdaMargin', value)}
         />
         <Slider
           id="capex"
           label="Capex (% da receita)"
           value={assumptions.capexPct}
-          min={1}
-          max={12}
+          min={0}
+          max={30}
           step={0.5}
+          inputMin={0}
+          inputMax={100}
           onChange={(value) => onAssumptionChange('capexPct', value)}
         />
         <Slider
           id="depreciation"
           label="Depreciação (% da receita)"
           value={assumptions.depreciationPct}
-          min={1}
-          max={10}
+          min={0}
+          max={20}
           step={0.5}
+          inputMin={0}
+          inputMax={100}
           onChange={(value) => onAssumptionChange('depreciationPct', value)}
         />
         <Slider
           id="working-capital"
           label="Capital de giro (% da receita)"
           value={assumptions.workingCapitalPct}
-          min={0}
-          max={30}
+          min={-20}
+          max={40}
           step={1}
+          inputMin={-100}
+          inputMax={100}
           onChange={(value) => onAssumptionChange('workingCapitalPct', value)}
         />
         <Slider
@@ -88,6 +114,8 @@ function PremisesPanel({
           min={0}
           max={50}
           step={1}
+          inputMin={0}
+          inputMax={100}
           onChange={(value) => onAssumptionChange('taxRate', value)}
         />
 
@@ -97,18 +125,22 @@ function PremisesPanel({
           id="wacc"
           label="WACC"
           value={assumptions.wacc}
-          min={6}
-          max={20}
+          min={4}
+          max={30}
           step={0.25}
+          inputMin={1}
+          inputMax={50}
           onChange={(value) => onAssumptionChange('wacc', value)}
         />
         <Slider
           id="perpetuity-growth"
           label="g na perpetuidade"
           value={assumptions.g}
-          min={0}
-          max={6}
+          min={-2}
+          max={8}
           step={0.25}
+          inputMin={-10}
+          inputMax={10}
           onChange={(value) => onAssumptionChange('g', value)}
         />
 
@@ -135,6 +167,7 @@ function PremisesPanel({
             value={company.shares}
             suffix="mi"
             digits={0}
+            validate={validateShares}
             onChange={(value) => onCompanyChange('shares', value)}
           />
         </div>
