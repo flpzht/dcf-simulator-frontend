@@ -7,8 +7,15 @@ import ProjectionTable from '@/components/ProjectionTable/ProjectionTable'
 import ResultCards from '@/components/ResultCards/ResultCards'
 import SensitivityTable from '@/components/SensitivityTable/SensitivityTable'
 import TornadoChart from '@/components/TornadoChart/TornadoChart'
+import { createWorkspace } from '@/domain/workspace'
 import { useDcf } from '@/hooks/useDcf'
 import './App.css'
+
+const initialWorkspace = createWorkspace(
+  exampleCompany.company,
+  exampleCompany.assumptions,
+  exampleCompany.scenarioAdjustments,
+)
 
 function App() {
   const {
@@ -21,7 +28,7 @@ function App() {
     setAssumption,
     setGrowthRate,
     setCompanyField,
-  } = useDcf(exampleCompany.company, exampleCompany.assumptions)
+  } = useDcf(initialWorkspace)
 
   return (
     <div className="app">

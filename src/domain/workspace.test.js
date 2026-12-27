@@ -4,6 +4,10 @@ import {
   WORKSPACE_VERSION,
   createWorkspace,
   parseWorkspace,
+  selectScenario,
+  setAssumption,
+  setCompanyField,
+  setGrowthRate,
 } from '@/domain/workspace'
 
 const company = { baseRevenue: 1000, netDebt: 300, shares: 100 }
@@ -154,5 +158,90 @@ describe('parseWorkspace', () => {
     delete olderModel.scenarios.pessimistic.g
 
     expect(parseWorkspace(olderModel, template)).toBeNull()
+  })
+})
+
+describe('selectScenario', () => {
+  it('troca o cenário ativo sem mexer no resto', () => {
+    const next = selectScenario(template, 'optimistic')
+
+    expect(next.activeId).toBe('optimistic')
+    expect(next.scenarios).toBe(template.scenarios)
+    expect(next.company).toBe(template.company)
+  })
+
+  it('não altera a área de trabalho recebida', () => {
+    selectScenario(template, 'pessimistic')
+
+    expect(template.activeId).toBe('base')
+  })
+
+  it('recusa um cenário que não existe', () => {
+    expect(() => selectScenario(template, 'extra')).toThrow(RangeError)
+  })
+})
+
+describe('setAssumption', () => {
+  it('muda a premissa só no cenário ativo', () => {
+    const next = setAssumption(selectScenario(template, 'optimistic'), 'wacc', 0.09)
+
+    expect(next.scenarios.optimistic.wacc).toBe(0.09)
+    expect(next.scenarios.base.wacc).toBe(0.12)
+    expect(next.scenarios.pessimistic.wacc).toBe(0.13)
+  })
+
+  it('não altera a área de trabalho recebida nem compartilha o cenário novo', () => {
+    const before = structuredClone(template)
+    const next = setAssumption(template, 'ebitdaMargin', 0.3)
+
+    expect(template).toEqual(before)
+    expect(next.scenarios.base).not.toBe(template.scenarios.base)
+    expect(next.scenarios.optimistic).toBe(template.scenarios.optimistic)
+  })
+
+  it('recusa premissa desconhecida e a lista de crescimento', () => {
+    expect(() => setAssumption(template, 'margem', 0.3)).toThrow(RangeError)
+    expect(() => setAssumption(template, 'growthRates', 0.1)).toThrow(RangeError)
+  })
+})
+
+describe('setGrowthRate', () => {
+  it('muda um ano de crescimento no cenário ativo, sem tocar nos outros anos', () => {
+    const next = setGrowthRate(selectScenario(template, 'pessimistic'), 2, 0.01)
+
+    expect(next.scenarios.pessimistic.growthRates).toEqual([0.1, 0.08, 0.01, 0.05, 0.04])
+    expect(next.scenarios.base.growthRates).toEqual(base.growthRates)
+  })
+
+  it('não altera a lista original', () => {
+    const before = [...template.scenarios.base.growthRates]
+
+    setGrowthRate(template, 0, 0.5)
+
+    expect(template.scenarios.base.growthRates).toEqual(before)
+  })
+
+  it.each([[-1], [5], [1.5], [Number.NaN]])('recusa o ano %s', (index) => {
+    expect(() => setGrowthRate(template, index, 0.1)).toThrow(RangeError)
+  })
+})
+
+describe('setCompanyField', () => {
+  it('muda o dado da empresa, que vale para todos os cenários', () => {
+    const next = setCompanyField(template, 'netDebt', 123)
+
+    expect(next.company.netDebt).toBe(123)
+    expect(next.company.shares).toBe(100)
+    expect(next.scenarios).toBe(template.scenarios)
+  })
+
+  it('não altera a empresa original', () => {
+    setCompanyField(template, 'shares', 5)
+
+    expect(template.company.shares).toBe(100)
+  })
+
+  it('recusa campo desconhecido', () => {
+    expect(() => setCompanyField(template, 'acoes', 5)).toThrow(RangeError)
   })
 })

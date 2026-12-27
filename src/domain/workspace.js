@@ -92,3 +92,68 @@ function pick(value, template) {
     ]),
   )
 }
+
+/**
+ * Troca o cenário ativo.
+ *
+ * @throws {RangeError} Se o cenário não existir.
+ */
+export function selectScenario(workspace, id) {
+  if (!SCENARIO_IDS.includes(id)) {
+    throw new RangeError(`Cenário desconhecido: "${id}".`)
+  }
+  return { ...workspace, activeId: id }
+}
+
+/**
+ * Muda uma premissa de valor único (margem, WACC etc.) no cenário ativo.
+ * Os outros cenários não mudam.
+ *
+ * @throws {RangeError} Se a premissa não existir ou for a lista de crescimento
+ *   (para ela, use `setGrowthRate`).
+ */
+export function setAssumption(workspace, field, value) {
+  const active = workspace.scenarios[workspace.activeId]
+
+  if (!(field in active) || Array.isArray(active[field])) {
+    throw new RangeError(`Premissa desconhecida: "${field}".`)
+  }
+  return replaceActive(workspace, { ...active, [field]: value })
+}
+
+/**
+ * Muda o crescimento da receita de um ano (índice 0 a 4) no cenário ativo.
+ *
+ * @throws {RangeError} Se o ano não existir.
+ */
+export function setGrowthRate(workspace, index, value) {
+  const active = workspace.scenarios[workspace.activeId]
+
+  if (!Number.isInteger(index) || index < 0 || index >= active.growthRates.length) {
+    throw new RangeError(`Ano de crescimento inexistente: ${index}.`)
+  }
+  return replaceActive(workspace, {
+    ...active,
+    growthRates: active.growthRates.map((rate, i) => (i === index ? value : rate)),
+  })
+}
+
+/**
+ * Muda um dado da empresa (receita-base, dívida líquida, ações). Vale para todos
+ * os cenários.
+ *
+ * @throws {RangeError} Se o campo não existir.
+ */
+export function setCompanyField(workspace, field, value) {
+  if (!(field in workspace.company)) {
+    throw new RangeError(`Dado da empresa desconhecido: "${field}".`)
+  }
+  return { ...workspace, company: { ...workspace.company, [field]: value } }
+}
+
+function replaceActive(workspace, assumptions) {
+  return {
+    ...workspace,
+    scenarios: { ...workspace.scenarios, [workspace.activeId]: assumptions },
+  }
+}
