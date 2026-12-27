@@ -1,0 +1,76 @@
+.scenario-selector {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+/* A legenda fica só para leitores de tela: os três nomes já se explicam. */
+.scenario-selector__legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.scenario-selector__options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-1);
+  padding: var(--space-1);
+  background: var(--color-lavender-100);
+  border-radius: var(--radius-input);
+}
+
+.scenario-selector__option {
+  position: relative;
+  display: block;
+}
+
+/* O radio nativo fica invisível mas continua focável e operável. */
+.scenario-selector__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.scenario-selector__label {
+  display: block;
+  padding: var(--space-1) 4px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-indigo-700);
+  text-align: center;
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.scenario-selector__input:hover + .scenario-selector__label {
+  background: var(--color-lavender-200);
+}
+
+.scenario-selector__input:checked + .scenario-selector__label {
+  font-weight: 700;
+  color: #fff;
+  background: var(--color-indigo-900);
+}
+
+.scenario-selector__input:focus-visible + .scenario-selector__label {
+  outline: 3px solid var(--color-indigo-700);
+  outline-offset: 2px;
+}
+
+/* Em telas bem estreitas "Pessimista" em negrito não cabe em 14px. */
+@media (max-width: 360px) {
+  .scenario-selector__label {
+    font-size: 13px;
+  }
+}

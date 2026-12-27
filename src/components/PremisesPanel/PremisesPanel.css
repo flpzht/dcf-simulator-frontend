@@ -97,6 +97,31 @@
   color: var(--color-text-muted);
 }
 
+.premises-panel__heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+/* Ação secundária e rara: discreta, como um link, no canto do título. */
+.premises-panel__reset {
+  padding: 0;
+  font: inherit;
+  font-size: 13px;
+  color: var(--color-indigo-700);
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.premises-panel__reset:focus-visible {
+  outline: 3px solid var(--color-indigo-700);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
 /* Painel fixo ao lado dos resultados (ver App.css): se não couber na janela,
    rola por dentro, para nenhum campo ficar inalcançável. */
 @media (min-width: 1040px) {

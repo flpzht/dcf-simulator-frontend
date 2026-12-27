@@ -1,4 +1,5 @@
 import NumberField from '@/components/NumberField/NumberField'
+import ScenarioSelector from '@/components/ScenarioSelector/ScenarioSelector'
 import Slider from '@/components/Slider/Slider'
 import { fractionToPoints, pointsToFraction } from '@/utils/format'
 import './PremisesPanel.css'
@@ -21,13 +22,17 @@ function validateShares(value) {
 }
 
 /**
- * Painel de premissas. Mostra os percentuais como o analista os lê (10,0%)
- * e devolve ao motor frações (0.10).
+ * Painel de premissas do cenário ativo. Mostra os percentuais como o analista
+ * os lê (10,0%) e devolve ao motor frações (0.10). Dívida líquida e ações valem
+ * para os três cenários.
  */
 function PremisesPanel({
   company,
   assumptions,
+  activeId,
   error,
+  onScenarioChange,
+  onReset,
   onAssumptionChange,
   onGrowthRateChange,
   onCompanyChange,
@@ -35,13 +40,24 @@ function PremisesPanel({
   return (
     <section className="premises-panel">
       <header className="premises-panel__header">
-        <h2 className="premises-panel__title">Premissas</h2>
+        <div className="premises-panel__heading">
+          <h2 className="premises-panel__title">Premissas</h2>
+          <button
+            type="button"
+            className="premises-panel__reset"
+            onClick={onReset}
+          >
+            Restaurar padrão
+          </button>
+        </div>
         <p className="premises-panel__subtitle">
           Ajuste e veja o resultado na hora
         </p>
       </header>
 
       <div className="premises-panel__body">
+        <ScenarioSelector activeId={activeId} onSelect={onScenarioChange} />
+
         <fieldset className="premises-panel__group">
           <legend className="premises-panel__legend">
             Crescimento da receita (% a.a.)

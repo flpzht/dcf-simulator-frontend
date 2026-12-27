@@ -20,11 +20,14 @@ const initialWorkspace = createWorkspace(
 function App() {
   const {
     company,
+    activeId,
     assumptions,
     result,
     error,
     sensitivity,
     tornado,
+    setActiveScenario,
+    resetWorkspace,
     setAssumption,
     setGrowthRate,
     setCompanyField,
@@ -41,7 +44,10 @@ function App() {
           <PremisesPanel
             company={company}
             assumptions={assumptions}
+            activeId={activeId}
             error={error}
+            onScenarioChange={setActiveScenario}
+            onReset={resetWorkspace}
             onAssumptionChange={setAssumption}
             onGrowthRateChange={setGrowthRate}
             onCompanyChange={setCompanyField}
