@@ -1,8 +1,15 @@
 import exampleCompany from '@/data/example-company.json'
 import Header from '@/components/Header/Header'
+import { useDcf } from '@/hooks/useDcf'
+import { formatCurrency } from '@/utils/format'
 import './App.css'
 
 function App() {
+  const { result, error } = useDcf(
+    exampleCompany.company,
+    exampleCompany.assumptions,
+  )
+
   return (
     <div className="app">
       <Header
@@ -10,8 +17,9 @@ function App() {
         illustrative={exampleCompany.illustrative}
       />
       <main className="app__content">
+        {/* Provisório: o painel e os cartões de resultado entram nos próximos passos. */}
         <p className="app__placeholder">
-          O painel de premissas e os resultados entram nos próximos passos.
+          {error ?? `Valor por ação: ${formatCurrency(result.valuePerShare)}`}
         </p>
       </main>
     </div>

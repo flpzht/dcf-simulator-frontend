@@ -1,0 +1,49 @@
+import { describe, it, expect } from 'vitest'
+import {
+  formatNumber,
+  formatCurrency,
+  formatMillions,
+  formatPercent,
+  parseDecimal,
+} from '@/utils/format'
+
+describe('formatação', () => {
+  it('formata números no padrão brasileiro', () => {
+    expect(formatNumber(1234.5, 1)).toBe('1.234,5')
+    expect(formatNumber(0.8929, 4)).toBe('0,8929')
+  })
+
+  it('formata valor por ação em reais', () => {
+    expect(formatCurrency(23.974)).toBe('R$ 23,97')
+  })
+
+  it('formata R$ milhões', () => {
+    expect(formatMillions(3326.76)).toBe('R$ 3.327 mi')
+  })
+
+  it('formata fração como percentual', () => {
+    expect(formatPercent(0.125)).toBe('12,5%')
+    expect(formatPercent(0.035)).toBe('3,5%')
+  })
+})
+
+describe('parseDecimal', () => {
+  it('aceita vírgula e ponto como separador decimal', () => {
+    expect(parseDecimal('10,5')).toBe(10.5)
+    expect(parseDecimal('10.5')).toBe(10.5)
+  })
+
+  it('aceita ponto de milhar quando há vírgula', () => {
+    expect(parseDecimal('1.234,5')).toBe(1234.5)
+  })
+
+  it('aceita números negativos', () => {
+    expect(parseDecimal('-2,5')).toBe(-2.5)
+  })
+
+  it('devolve null para texto vazio ou inválido', () => {
+    expect(parseDecimal('')).toBeNull()
+    expect(parseDecimal('   ')).toBeNull()
+    expect(parseDecimal('abc')).toBeNull()
+  })
+})

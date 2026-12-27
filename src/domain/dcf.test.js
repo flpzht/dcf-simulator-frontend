@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { calculateDcf } from '@/domain/dcf'
+import { calculateDcf, tryCalculateDcf } from '@/domain/dcf'
 
 const company = { baseRevenue: 1000, netDebt: 300, shares: 100 }
 const assumptions = {
@@ -35,5 +35,21 @@ describe('calculateDcf', () => {
     const higher = calculateDcf(company, { ...assumptions, wacc: 0.14 })
 
     expect(higher.valuePerShare).toBeLessThan(result.valuePerShare)
+  })
+})
+
+describe('tryCalculateDcf', () => {
+  it('devolve o resultado e erro nulo quando as entradas são válidas', () => {
+    const { result, error } = tryCalculateDcf(company, assumptions)
+
+    expect(error).toBeNull()
+    expect(result.valuePerShare).toBeCloseTo(15.0922, 3)
+  })
+
+  it('devolve a mensagem de erro, sem lançar, quando o WACC não é maior que o g', () => {
+    const { result, error } = tryCalculateDcf(company, { ...assumptions, wacc: 0.03 })
+
+    expect(result).toBeNull()
+    expect(error).toMatch(/WACC/)
   })
 })

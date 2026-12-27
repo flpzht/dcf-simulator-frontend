@@ -29,3 +29,21 @@ export function calculateDcf(company, assumptions) {
 
   return { projection, ...valuation }
 }
+
+/**
+ * Como `calculateDcf`, mas devolve o erro de validação como dado em vez de
+ * lançá-lo. Útil na interface, que mostra o aviso em vez de quebrar a tela
+ * (por exemplo, quando o usuário põe WACC menor ou igual ao g).
+ *
+ * @returns {{ result: object|null, error: string|null }}
+ */
+export function tryCalculateDcf(company, assumptions) {
+  try {
+    return { result: calculateDcf(company, assumptions), error: null }
+  } catch (error) {
+    if (error instanceof RangeError) {
+      return { result: null, error: error.message }
+    }
+    throw error
+  }
+}
