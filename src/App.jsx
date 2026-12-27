@@ -1,8 +1,8 @@
 import exampleCompany from '@/data/example-company.json'
 import Header from '@/components/Header/Header'
 import PremisesPanel from '@/components/PremisesPanel/PremisesPanel'
+import ResultCards from '@/components/ResultCards/ResultCards'
 import { useDcf } from '@/hooks/useDcf'
-import { formatCurrency } from '@/utils/format'
 import './App.css'
 
 function App() {
@@ -34,12 +34,13 @@ function App() {
           />
         </aside>
         <main className="app__main">
-          {/* Provisório: os cartões de resultado e a tabela entram nos próximos passos. */}
-          <p className="app__placeholder">
-            {result
-              ? `Valor por ação: ${formatCurrency(result.valuePerShare)}`
-              : 'Ajuste o WACC e o g para ver o resultado.'}
-          </p>
+          {result ? (
+            <ResultCards result={result} company={company} />
+          ) : (
+            <p className="app__empty">
+              Corrija as premissas indicadas no painel para ver o resultado.
+            </p>
+          )}
         </main>
       </div>
     </div>
