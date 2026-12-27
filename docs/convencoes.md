@@ -156,3 +156,57 @@ A tabela mostra como o **valor por ação** muda quando o WACC e o g variam, que
 **Mapa de calor.** A cor de cada célula mostra onde o valor cai entre o menor e o maior da tabela. O intervalo é dividido em 5 faixas de mesma largura, da mais clara (menores valores) à mais escura (maiores). Se todos os valores forem iguais, todas as células usam a faixa do meio. Células "n/d" não entram no cálculo do menor e do maior valor.
 
 **Acessibilidade.** O texto de cada faixa tem contraste mínimo de 4,5:1 com o fundo. A célula base tem contorno duplo (escuro por fora, branco por dentro) e seus cabeçalhos ficam em negrito, então o destaque não depende só da cor.
+
+## 13. Gráfico tornado
+
+O tornado mostra **quanto o valor por ação muda** quando cada premissa sobe ou cai um passo, com as demais fixas. Serve para ver quais premissas mais pesam no resultado.
+
+| Premissa | Passo (para cima e para baixo) |
+| --- | --- |
+| Crescimento da receita | 2 pontos percentuais, em cada um dos 5 anos ao mesmo tempo |
+| Margem EBITDA | 2 pontos |
+| Capex (% da receita) | 1 ponto |
+| Depreciação (% da receita) | 1 ponto |
+| Capital de giro (% da receita) | 2 pontos |
+| Alíquota de imposto | 5 pontos |
+| WACC | 1 ponto |
+| g na perpetuidade | 0,5 ponto |
+
+- **Cálculo:** cada ponta roda o DCF completo (mesmas funções da seção 9), mudando só aquela premissa. O valor de referência é o valor por ação do caso base.
+- **Ordem:** as barras vão da maior amplitude para a menor. A amplitude é a diferença entre o maior e o menor valor por ação alcançados (incluindo o caso base). Em empate, vale a ordem da tabela acima.
+- **Ponta impossível:** se o motor recusa uma das pontas (por exemplo, o WACC cai até ficar igual ou menor que o g, seção 8), essa ponta mostra "n/d" e a outra segue. Se o próprio caso base é inválido, não há tornado.
+- **Passos fixos:** são pontos percentuais iguais para todas as empresas, não porcentagens da premissa. Assim os passos são fáceis de explicar e comparar. A leitura é "o que acontece com um passo de tamanho conhecido", não "qual premissa é mais incerta".
+
+**Acessibilidade.** Cada linha tem uma frase para leitores de tela com os dois valores. A barra laranja leva um contorno escuro, porque o laranja sozinho não tem contraste suficiente com o fundo branco.
+
+## 14. Cenários
+
+Há três cenários fixos: **Base**, **Otimista** e **Pessimista**. Cada um guarda o seu conjunto de premissas. O painel edita o cenário ativo, e os resultados, a sensibilidade e o tornado seguem o cenário ativo.
+
+**Valores iniciais.** O Base usa as premissas da empresa de exemplo. Os outros dois partem do Base com estes deslocamentos:
+
+| Premissa | Otimista | Pessimista |
+| --- | --- | --- |
+| Crescimento da receita (cada ano) | +2 pontos | -2 pontos |
+| Margem EBITDA | +2 pontos | -2 pontos |
+| WACC | -1 ponto | +1 ponto |
+| g, capex, depreciação, capital de giro e alíquota | igual ao Base | igual ao Base |
+
+O g fica igual de propósito: mexer no g e no WACC juntos mistura dois efeitos no valor terminal.
+
+**Compartilhado.** Receita do ano-base, dívida líquida e número de ações valem para os três cenários. Um cenário é um conjunto de premissas sobre a mesma empresa.
+
+**Comparação.** O cartão "Comparação de cenários" mostra os três lado a lado: as premissas que mudam entre eles (as iguais ficam resumidas em uma frase), Enterprise Value, Equity Value, valor por ação e a variação do valor por ação contra o Base. A variação só existe quando o valor por ação do Base é maior que zero. O crescimento aparece como ano 1 e ano 5, e a linha é destacada se qualquer ano diferir. Um cenário que o motor recusa mostra "n/d" e o motivo, sem esconder os outros.
+
+**Salvamento no navegador.** O que o usuário muda fica salvo no próprio navegador (localStorage, chave `dcf-simulator:workspace`) e volta ao recarregar a página.
+
+- Só grava depois de uma mudança. Enquanto tudo está no padrão, nada é guardado, para que uma atualização dos dados de exemplo chegue a quem nunca mexeu.
+- O conteúdo salvo é validado ao ler (formato, versão 1 e números válidos). Se estiver corrompido, em outra versão ou incompleto, é ignorado e o simulador volta ao padrão. A validação é de formato: a validade financeira continua com o motor (seção 11).
+- Se o navegador bloquear o armazenamento, o simulador funciona normalmente, sem salvar.
+- "Restaurar padrão" volta os três cenários e os dados da empresa aos valores iniciais e apaga o que estava salvo.
+
+Os dados ficam só neste navegador. Cenários salvos por usuário, em qualquer dispositivo, dependem do back-end com login.
+
+## 15. Painel de premissas fixo
+
+Em telas de 1040 px ou mais, o painel de premissas acompanha a rolagem da página, para o usuário ajustar uma premissa e ver o resultado sem subir e descer. Se a janela for baixa demais para o painel inteiro, ele rola por dentro, para nenhum campo ficar inalcançável. Abaixo de 1040 px, o painel fica acima dos resultados e rola com a página.

@@ -16,6 +16,9 @@ Projeto de portfólio que une finanças e desenvolvimento: o cálculo é escrito
 - **Projeção do FCFF** de 5 anos, linha a linha.
 - **Comparação por múltiplo EV/EBITDA** com empresas de nicho parecido.
 - **Tabela de sensibilidade WACC × g** 5 × 5, em mapa de calor.
+- **Gráfico tornado**: quanto o valor por ação muda quando cada premissa sobe ou cai um passo.
+- **Cenários Base, Otimista e Pessimista**, editáveis e comparados lado a lado, salvos no navegador.
+- Painel de premissas fixo ao lado dos resultados em telas largas.
 - Layout responsivo (de 320 px a telas largas) e revisão de acessibilidade (contraste, foco por teclado, rótulos).
 
 ## Como o cálculo funciona
@@ -85,9 +88,9 @@ npm run preview    # serve o build localmente
 src/
   domain/      cálculo do DCF em funções puras e testadas (sem React)
   data/        empresa de exemplo e comparáveis fictícios (JSON)
-  hooks/       estado do simulador e do campo numérico
+  hooks/       estado do simulador (empresa, cenários, salvamento) e do campo numérico
   components/  interface, um componente por pasta
-  utils/       formatação de números e níveis do mapa de calor
+  utils/       formatação de números, mapa de calor, tabela de cenários e armazenamento local
 docs/
   convencoes.md          convenções financeiras e de validação
   conferencia-dcf.xlsx   planilha de conferência do cálculo
@@ -97,8 +100,6 @@ A regra central do projeto: **o cálculo não conhece a interface**. Os componen
 
 ## Próximos passos
 
-- Gráfico tornado (sensibilidade de cada premissa).
-- Cenários base, otimista e pessimista, comparados lado a lado.
 - Login e cenários salvos por usuário (back-end em repositório separado).
 - Dados históricos de empresas listadas na B3, via dados abertos da CVM e API de mercado.
 - Football field comparando DCF e múltiplos.
