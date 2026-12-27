@@ -1,0 +1,152 @@
+.scenario-comparison {
+  padding: var(--card-padding);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.scenario-comparison__header {
+  margin-bottom: var(--space-4);
+}
+
+.scenario-comparison__title {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.scenario-comparison__subtitle {
+  margin-top: var(--space-1);
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.scenario-comparison__scroll {
+  overflow-x: auto;
+}
+
+.scenario-comparison__table {
+  width: 100%;
+  min-width: 480px;
+  font-size: 15px;
+  color: var(--color-text);
+  border-collapse: collapse;
+}
+
+.scenario-comparison__caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.scenario-comparison__head {
+  padding: var(--space-3) 14px;
+  font-size: 13px;
+  text-align: right;
+  color: var(--color-text-muted);
+  background: var(--color-lavender-50);
+}
+
+.scenario-comparison__head--label {
+  text-align: left;
+}
+
+/* A coluna em edição se destaca no cabeçalho com texto, não só com cor. */
+.scenario-comparison__head--active {
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.scenario-comparison__badge {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-indigo-700);
+}
+
+.scenario-comparison__label {
+  padding: var(--space-3) 14px;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.scenario-comparison__cell {
+  padding: var(--space-3) 14px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.scenario-comparison__cell--active {
+  background: var(--color-lavender-50);
+}
+
+/* Premissa que muda entre os cenários: em negrito. */
+.scenario-comparison__cell--changed,
+.scenario-comparison__cell--strong {
+  font-weight: 700;
+}
+
+/* Separa as premissas dos resultados. */
+.scenario-comparison__row--first-result > * {
+  border-top: 1px solid var(--color-border);
+}
+
+.scenario-comparison__row--highlighted,
+.scenario-comparison__row--highlighted .scenario-comparison__cell--active {
+  background: var(--color-tangerine-100);
+}
+
+.scenario-comparison__errors {
+  padding: 0;
+  margin-top: var(--space-3);
+  font-size: 14px;
+  color: var(--color-text);
+  list-style: none;
+}
+
+.scenario-comparison__note {
+  margin-top: var(--space-4);
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+/* A coluna de rótulos fica fixa à esquerda quando a tabela rola de lado. */
+.scenario-comparison__head--label,
+.scenario-comparison__label {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  box-shadow: 1px 0 0 var(--color-border);
+}
+
+.scenario-comparison__label {
+  background: var(--color-surface);
+}
+
+.scenario-comparison__row--highlighted .scenario-comparison__label {
+  background: var(--color-tangerine-100);
+}
+
+@media (max-width: 600px) {
+  .scenario-comparison__head,
+  .scenario-comparison__label,
+  .scenario-comparison__cell {
+    padding: 10px 8px;
+  }
+
+  .scenario-comparison__label {
+    max-width: 128px;
+    font-size: 13px;
+    white-space: normal;
+  }
+
+  .scenario-comparison__cell {
+    font-size: 14px;
+  }
+}

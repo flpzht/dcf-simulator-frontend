@@ -5,6 +5,7 @@ import Header from '@/components/Header/Header'
 import PremisesPanel from '@/components/PremisesPanel/PremisesPanel'
 import ProjectionTable from '@/components/ProjectionTable/ProjectionTable'
 import ResultCards from '@/components/ResultCards/ResultCards'
+import ScenarioComparison from '@/components/ScenarioComparison/ScenarioComparison'
 import SensitivityTable from '@/components/SensitivityTable/SensitivityTable'
 import TornadoChart from '@/components/TornadoChart/TornadoChart'
 import { createWorkspace } from '@/domain/workspace'
@@ -20,12 +21,14 @@ const initialWorkspace = createWorkspace(
 function App() {
   const {
     company,
+    scenarios,
     activeId,
     assumptions,
     result,
     error,
     sensitivity,
     tornado,
+    comparison,
     setActiveScenario,
     resetWorkspace,
     setAssumption,
@@ -57,6 +60,11 @@ function App() {
           {result ? (
             <div className="app__results">
               <ResultCards result={result} company={company} />
+              <ScenarioComparison
+                scenarios={scenarios}
+                comparison={comparison}
+                activeId={activeId}
+              />
               <ComparisonChart result={result} peers={comparables} />
               <ProjectionTable result={result} />
               <SensitivityTable grid={sensitivity} />
