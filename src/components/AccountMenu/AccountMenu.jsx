@@ -2,6 +2,7 @@ import { useState } from 'react'
 import AnalysesDialog from '@/components/AnalysesDialog/AnalysesDialog'
 import AuthDialog from '@/components/AuthDialog/AuthDialog'
 import { useAuth } from '@/hooks/useAuth'
+import { useServerWaking } from '@/hooks/useServerWaking'
 import './AccountMenu.css'
 
 /**
@@ -15,9 +16,17 @@ function AccountMenu({ cloud }) {
   const { enabled, status, user, signIn, signOut } = useAuth()
   const [dialogOpen, setDialogOpen] = useState(false)
   const [analysesOpen, setAnalysesOpen] = useState(false)
+  const waking = useServerWaking()
 
-  // Enquanto confirma o token guardado, não mostra nada para não piscar "Entrar".
-  if (!enabled || status === 'loading') return null
+  if (!enabled) return null
+
+  // Enquanto confirma o token guardado, não mostra "Entrar" para não piscar. Só
+  // se a API demorar (servidor acordando) é que avisa que está conferindo.
+  if (status === 'loading') {
+    return waking ? (
+      <span className="account-menu__checking">Conferindo a sessão…</span>
+    ) : null
+  }
 
   if (status === 'authenticated') {
     return (

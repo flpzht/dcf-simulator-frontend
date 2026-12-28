@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { ApiError } from '@/api/client'
+import ServerWakingNotice from '@/components/ServerWakingNotice/ServerWakingNotice'
 import './AuthDialog.css'
 
 const MODES = [
@@ -148,6 +149,8 @@ function AuthDialog({ onSubmit, onClose }) {
               {error}
             </p>
           )}
+
+          <ServerWakingNotice />
 
           <button type="submit" className="auth-dialog__submit" disabled={submitting}>
             {submitting ? 'Aguarde…' : isRegister ? 'Criar conta' : 'Entrar'}

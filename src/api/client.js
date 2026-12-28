@@ -4,6 +4,8 @@
  * pronta para mostrar ao usuário.
  */
 
+import { watchRequest } from '@/utils/slowRequests'
+
 const NETWORK_MESSAGE = 'Não foi possível conectar ao servidor. Tente novamente em instantes.'
 const GENERIC_MESSAGE = 'Algo deu errado. Tente novamente.'
 
@@ -48,11 +50,15 @@ export function createApiClient(baseUrl, fetchFn = (...args) => globalThis.fetch
 
     let response
     try {
-      response = await fetchFn(`${root}${path}`, {
-        method,
-        headers,
-        body: body === undefined ? undefined : JSON.stringify(body),
-      })
+      // `watchRequest` só observa: se a chamada demorar, a interface avisa que o
+      // servidor está acordando.
+      response = await watchRequest(
+        fetchFn(`${root}${path}`, {
+          method,
+          headers,
+          body: body === undefined ? undefined : JSON.stringify(body),
+        }),
+      )
     } catch {
       throw new ApiError(NETWORK_MESSAGE, 0)
     }

@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
+import { hasSlowRequest } from '@/utils/slowRequests'
 import { ApiError, createApiClient } from './client'
 
 function fakeResponse(status, body) {
@@ -72,5 +73,31 @@ describe('createApiClient', () => {
     expect(error).toBeInstanceOf(ApiError)
     expect(error.status).toBe(0)
     expect(error.message).toContain('conectar ao servidor')
+  })
+
+  it('marca a chamada como demorada enquanto o servidor não responde', async () => {
+    vi.useFakeTimers()
+    try {
+      let respond
+      const fetchFn = vi.fn(
+        () =>
+          new Promise((resolve) => {
+            respond = resolve
+          }),
+      )
+      const client = createApiClient('http://api.test', fetchFn)
+
+      const pending = client.request('/auth/me')
+      expect(hasSlowRequest()).toBe(false)
+
+      vi.advanceTimersByTime(4000)
+      expect(hasSlowRequest()).toBe(true)
+
+      respond(fakeResponse(200, { ok: true }))
+      await pending
+      expect(hasSlowRequest()).toBe(false)
+    } finally {
+      vi.useRealTimers()
+    }
   })
 })

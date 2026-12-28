@@ -1,4 +1,5 @@
 import AccountMenu from '@/components/AccountMenu/AccountMenu'
+import ServerWakingNotice from '@/components/ServerWakingNotice/ServerWakingNotice'
 import './Header.css'
 
 function Logo() {
@@ -31,6 +32,7 @@ function Header({ companyName, illustrative = false, cloud }) {
         )}
         <AccountMenu cloud={cloud} />
       </div>
+      <ServerWakingNotice variant="banner" />
     </header>
   )
 }

@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { ApiError } from '@/api/client'
+import ServerWakingNotice from '@/components/ServerWakingNotice/ServerWakingNotice'
 import { MAX_CLOUD_WORKSPACES, MAX_NAME_LENGTH, formatSavedAt, validateName } from '@/utils/cloud'
 import './AnalysesDialog.css'
 
@@ -127,6 +128,8 @@ function AnalysesDialog({ cloud, onClose, onUnauthorized }) {
             <span aria-hidden="true">×</span>
           </button>
         </div>
+
+        <ServerWakingNotice />
 
         <form
           className="analyses-dialog__save"
