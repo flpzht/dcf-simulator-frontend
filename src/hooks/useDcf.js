@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { tryCalculateDcf } from '@/domain/dcf'
 import { compareScenarios } from '@/domain/scenarios'
 import { buildSensitivityGrid } from '@/domain/sensitivity'
@@ -80,12 +80,30 @@ export function useDcf(initialWorkspace, storageKey = WORKSPACE_STORAGE_KEY) {
     setWorkspace((current) => setWorkspaceCompanyField(current, field, value))
   }
 
+  /**
+   * Troca a área de trabalho inteira por dados vindos de fora (por exemplo, uma
+   * análise salva na nuvem).
+   *
+   * @returns {object|null} A área de trabalho montada, ou `null` se o formato
+   *   dos dados não servir (nesse caso nada muda).
+   */
+  const loadWorkspace = useCallback(
+    (data) => {
+      const parsed = parseWorkspace(data, initialWorkspace)
+      if (parsed) setWorkspace(parsed)
+      return parsed
+    },
+    [initialWorkspace],
+  )
+
   /** Volta empresa e cenários ao padrão e apaga o que estava salvo. */
   function resetWorkspace() {
     setWorkspace(initialWorkspace)
   }
 
   return {
+    workspace,
+    isPristine: workspace === initialWorkspace,
     company,
     scenarios,
     activeId,
@@ -100,5 +118,6 @@ export function useDcf(initialWorkspace, storageKey = WORKSPACE_STORAGE_KEY) {
     setGrowthRate,
     setCompanyField,
     resetWorkspace,
+    loadWorkspace,
   }
 }

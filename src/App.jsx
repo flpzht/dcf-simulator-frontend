@@ -1,3 +1,4 @@
+import { workspacesApi } from '@/api'
 import comparables from '@/data/comparables.json'
 import exampleCompany from '@/data/example-company.json'
 import ComparisonChart from '@/components/ComparisonChart/ComparisonChart'
@@ -9,6 +10,7 @@ import ScenarioComparison from '@/components/ScenarioComparison/ScenarioComparis
 import SensitivityTable from '@/components/SensitivityTable/SensitivityTable'
 import TornadoChart from '@/components/TornadoChart/TornadoChart'
 import { createWorkspace } from '@/domain/workspace'
+import { useCloudWorkspaces } from '@/hooks/useCloudWorkspaces'
 import { useDcf } from '@/hooks/useDcf'
 import './App.css'
 
@@ -20,6 +22,8 @@ const initialWorkspace = createWorkspace(
 
 function App() {
   const {
+    workspace,
+    isPristine,
     company,
     scenarios,
     activeId,
@@ -34,13 +38,22 @@ function App() {
     setAssumption,
     setGrowthRate,
     setCompanyField,
+    loadWorkspace,
   } = useDcf(initialWorkspace)
+
+  const cloud = useCloudWorkspaces({
+    api: workspacesApi,
+    workspace,
+    loadWorkspace,
+    isPristine,
+  })
 
   return (
     <div className="app">
       <Header
         companyName={exampleCompany.name}
         illustrative={exampleCompany.illustrative}
+        cloud={cloud}
       />
       <div className="app__layout">
         <aside className="app__aside">

@@ -17,7 +17,7 @@ function Logo() {
   )
 }
 
-function Header({ companyName, illustrative = false }) {
+function Header({ companyName, illustrative = false, cloud }) {
   return (
     <header className="header">
       <div className="header__brand">
@@ -29,7 +29,7 @@ function Header({ companyName, illustrative = false }) {
         {illustrative && (
           <span className="header__badge">Dados ilustrativos</span>
         )}
-        <AccountMenu />
+        <AccountMenu cloud={cloud} />
       </div>
     </header>
   )
