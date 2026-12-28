@@ -1,3 +1,4 @@
+import AccountMenu from '@/components/AccountMenu/AccountMenu'
 import './Header.css'
 
 function Logo() {
@@ -28,6 +29,7 @@ function Header({ companyName, illustrative = false }) {
         {illustrative && (
           <span className="header__badge">Dados ilustrativos</span>
         )}
+        <AccountMenu />
       </div>
     </header>
   )
