@@ -97,7 +97,13 @@ Por padrão, os recursos de conta ficam escondidos e o simulador salva só no na
 
 3. Rode `npm run dev`. O botão **Entrar** aparece no cabeçalho.
 
-No site publicado, esses recursos ficam desligados até a API estar no ar.
+No site publicado, a variável `VITE_API_URL` aponta para a API no ar (veja a seção abaixo).
+
+## API publicada e plano gratuito
+
+O site público já usa a API publicada: o botão **Entrar** aparece e as análises ficam salvas na nuvem. O back-end roda em um serviço gratuito (Render) com banco PostgreSQL (Neon).
+
+No plano gratuito, a API **hiberna depois de cerca de 15 minutos sem uso** e leva até 1 minuto para acordar no primeiro acesso. Quando uma resposta passa de 4 segundos, o simulador mostra o aviso "Acordando o servidor, isso pode levar até 1 minuto". O cálculo não depende da API e continua funcionando durante a espera.
 
 ## Estrutura
 
@@ -119,7 +125,6 @@ A regra central do projeto: **o cálculo não conhece a interface**. Os componen
 
 ## Próximos passos
 
-- Publicar a API (VM com HTTPS) para ligar o login no site público.
 - Dados históricos de empresas listadas na B3, via dados abertos da CVM e API de mercado.
 - Football field comparando DCF e múltiplos.
 

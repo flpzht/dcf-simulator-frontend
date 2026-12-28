@@ -234,3 +234,9 @@ A análise aberta é lembrada no navegador (chave `dcf-simulator:open-analysis`)
 Os dados que vêm da nuvem passam pela mesma validação de formato do salvamento local (`parseWorkspace`). Se o formato não for reconhecido, o simulador avisa e não muda nada na tela. O servidor só confere o básico (objeto, `version` e tamanho); o sentido financeiro das premissas continua sendo do motor de cálculo.
 
 O salvamento no navegador segue independente: abrir uma análise da nuvem também atualiza o que fica guardado localmente.
+
+## 18. Aviso de servidor acordando
+
+A API roda em plano gratuito e hiberna quando fica parada. Para o usuário não achar que o app travou, toda chamada à API é observada: se uma resposta demora mais de **4 segundos**, aparece o aviso "Acordando o servidor, isso pode levar até 1 minuto. Só acontece na primeira vez depois de um tempo parado." O aviso some sozinho quando a resposta chega, com sucesso ou erro.
+
+O aviso aparece em três lugares: faixa no cabeçalho, janela de login e janela "Minhas análises". Enquanto a sessão salva é conferida e o servidor demora, o cabeçalho mostra "Conferindo a sessão…" no lugar do botão "Entrar". Se a API responde rápido, nada disso aparece.
