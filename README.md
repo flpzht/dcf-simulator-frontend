@@ -19,6 +19,7 @@ Projeto de portfólio que une finanças e desenvolvimento: o cálculo é escrito
 - **Gráfico tornado**: quanto o valor por ação muda quando cada premissa sobe ou cai um passo.
 - **Cenários Base, Otimista e Pessimista**, editáveis e comparados lado a lado, salvos no navegador.
 - Painel de premissas fixo ao lado dos resultados em telas largas.
+- **Conta opcional**: cadastro e login, e a janela **Minhas análises** para salvar, abrir e apagar análises na nuvem. Sem conta, tudo continua funcionando e salvo no navegador.
 - Layout responsivo (de 320 px a telas largas) e revisão de acessibilidade (contraste, foco por teclado, rótulos).
 
 ## Como o cálculo funciona
@@ -68,6 +69,7 @@ Valor/ação   = Equity Value / número de ações
 - JavaScript (sem TypeScript)
 - CSS puro, com metodologia BEM e variáveis de design
 - Vitest para testes e ESLint para análise estática
+- Back-end em repositório separado: [dcf-simulator-backend](https://github.com/flpzht/dcf-simulator-backend) (Node.js, Express e PostgreSQL), responsável por login e pelas análises salvas
 
 ## Como rodar
 
@@ -82,15 +84,32 @@ npm run build      # build de produção
 npm run preview    # serve o build localmente
 ```
 
+### Ativar login e análises na nuvem (opcional)
+
+Por padrão, os recursos de conta ficam escondidos e o simulador salva só no navegador. Para ativá-los no seu computador:
+
+1. Suba o back-end seguindo o README do [dcf-simulator-backend](https://github.com/flpzht/dcf-simulator-backend) (ele fica em `http://localhost:3001`).
+2. Neste projeto, crie o arquivo `.env.local` (fora do Git) com o endereço da API:
+
+   ```
+   VITE_API_URL=http://localhost:3001
+   ```
+
+3. Rode `npm run dev`. O botão **Entrar** aparece no cabeçalho.
+
+No site publicado, esses recursos ficam desligados até a API estar no ar.
+
 ## Estrutura
 
 ```
 src/
   domain/      cálculo do DCF em funções puras e testadas (sem React)
   data/        empresa de exemplo e comparáveis fictícios (JSON)
-  hooks/       estado do simulador (empresa, cenários, salvamento) e do campo numérico
+  api/         cliente HTTP e chamadas à API (autenticação e análises salvas)
+  contexts/    sessão do usuário (login) compartilhada com o app
+  hooks/       estado do simulador (empresa, cenários, salvamento), análises na nuvem, sessão e campo numérico
   components/  interface, um componente por pasta
-  utils/       formatação de números, mapa de calor, tabela de cenários e armazenamento local
+  utils/       formatação de números, mapa de calor, tabela de cenários, sessão, análises na nuvem e armazenamento local
 docs/
   convencoes.md          convenções financeiras e de validação
   conferencia-dcf.xlsx   planilha de conferência do cálculo
@@ -100,7 +119,7 @@ A regra central do projeto: **o cálculo não conhece a interface**. Os componen
 
 ## Próximos passos
 
-- Login e cenários salvos por usuário (back-end em repositório separado).
+- Publicar a API (VM com HTTPS) para ligar o login no site público.
 - Dados históricos de empresas listadas na B3, via dados abertos da CVM e API de mercado.
 - Football field comparando DCF e múltiplos.
 

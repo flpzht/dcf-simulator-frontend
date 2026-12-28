@@ -210,3 +210,27 @@ Os dados ficam só neste navegador. Cenários salvos por usuário, em qualquer d
 ## 15. Painel de premissas fixo
 
 Em telas de 1040 px ou mais, o painel de premissas acompanha a rolagem da página, para o usuário ajustar uma premissa e ver o resultado sem subir e descer. Se a janela for baixa demais para o painel inteiro, ele rola por dentro, para nenhum campo ficar inalcançável. Abaixo de 1040 px, o painel fica acima dos resultados e rola com a página.
+
+## 16. Conta e sessão
+
+A conta é opcional. Sem ela, o simulador funciona por inteiro e salva no navegador, como antes. Os recursos de conta só aparecem quando a variável `VITE_API_URL` aponta para a API; sem ela, o botão de entrar nem é mostrado.
+
+O token de login (JWT) fica no `localStorage`, na chave `dcf-simulator:token`, e vai no cabeçalho `Authorization: Bearer <token>`. Ao abrir o app com um token guardado, ele é conferido na API (`GET /auth/me`) e a interface espera a resposta antes de mostrar "Entrar", para não piscar.
+
+Só uma resposta 401 (token inválido ou expirado) apaga o token. Falha de rede ou erro do servidor não desloga ninguém: o usuário vê o app como visitante e a sessão volta na próxima abertura. Qualquer 401 durante o uso encerra a sessão e leva de volta ao botão de entrar.
+
+Toda falha da API vira um erro com mensagem pronta para o usuário (as do servidor vêm em português). Quando nem chega ao servidor, a mensagem é "Não foi possível conectar ao servidor. Tente novamente em instantes."
+
+## 17. Análises na nuvem
+
+Cada análise salva é uma **área de trabalho inteira** (empresa, os três cenários e o cenário ativo), com um nome de 1 a 100 caracteres. O limite é de 50 por usuário.
+
+**Salvar** atualiza a análise aberta; se não houver nenhuma aberta, cria uma. **Salvar como nova** cria sempre outra. Abrir uma análise substitui a da tela.
+
+Há "alterações não salvas" quando a tela difere do que foi salvo (comparando o conteúdo; voltar ao valor original desfaz a diferença). Sem análise aberta, conta como alteração qualquer mudança em relação ao padrão. Abrir outra análise com alterações pendentes pede confirmação na própria linha, assim como apagar.
+
+A análise aberta é lembrada no navegador (chave `dcf-simulator:open-analysis`), por usuário, para que "Salvar" continue atualizando a mesma depois de recarregar a página. Outro usuário logado no mesmo navegador não a enxerga.
+
+Os dados que vêm da nuvem passam pela mesma validação de formato do salvamento local (`parseWorkspace`). Se o formato não for reconhecido, o simulador avisa e não muda nada na tela. O servidor só confere o básico (objeto, `version` e tamanho); o sentido financeiro das premissas continua sendo do motor de cálculo.
+
+O salvamento no navegador segue independente: abrir uma análise da nuvem também atualiza o que fica guardado localmente.
